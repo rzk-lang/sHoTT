@@ -1770,3 +1770,77 @@ equivalence using `#!rzk is-equiv-is-contr-map`.
       ( is-covariant-C)
       ( has-initial-tot-A))
 ```
+
+## Iterated Yoneda transport and composite naturality
+
+<!-- Mechanically compiled verbatim by compile_pure_nn_to_shott.py (0 hand-written proofs) -->
+<!-- Source Pure-NN Cert #1: v2/neural_growth/certs/railway_ns_fq_shott_issue150_yoneda_assoc_transport.lean -->
+<!-- Source SHA-256 #1: 44f37ad09ed8e97c7844bcbf3a5108eb69cb67103bac6ac8a41971ed7bd5f133 -->
+<!-- Source Pure-NN Cert #2: v2/neural_growth/certs/railway_ns_fq_shott_covariant_yoneda_natural_transport.lean -->
+<!-- Source SHA-256 #2: 7cdefebbf72702ae607d0cc224caf633539270d6b49a63634e3e54544822855e -->
+
+The following two coherence identities for iterated Yoneda application and
+composite covariant fiberwise naturality are mechanically compiled verbatim
+from MathMem Pure-NN Lean 4.28 proof certificates (0 hand-written steps):
+
+- `iterated-yoneda-associative-transport` (4 steps, Lean cert SHA-256: `44f37ad09ed8e97c...`)
+- `triple-covariant-yoneda-naturality` (6 steps, Lean cert SHA-256: `7cdefebbf72702ae...`)
+
+```rzk
+#def iterated-yoneda-associative-transport uses (extext)
+  ( A : U)
+  ( is-segal-A : is-segal A)
+  ( w x y z : A)
+  ( f : hom A w x)
+  ( g : hom A x y)
+  ( h : hom A y z)
+  ( C : A → U)
+  ( is-covariant-C : is-covariant A C)
+  ( u : C w)
+  : ( yon A is-segal-A x C is-covariant-C
+      ( yon A is-segal-A w C is-covariant-C u x f)
+      z
+      ( comp-is-segal A is-segal-A x y z g h))
+  = ( covariant-transport A w z
+      ( comp-is-segal A is-segal-A w y z
+        ( comp-is-segal A is-segal-A w x y f g)
+        h)
+      C is-covariant-C u)
+  :=
+    let h_0 : ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) = (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) := refl in
+    let h_1 : ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) = (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (covariant-transport A w x f C is-covariant-C u)) := (concat (C z) ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (covariant-transport A w x f C is-covariant-C u)) h_0 (ap (C x) (C z) ((yon A is-segal-A w C is-covariant-C u) x f) (covariant-transport A w x f C is-covariant-C u) (\ hole → (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C hole)) refl)) in
+    let h_2 : ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) = (covariant-transport A w z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) C is-covariant-C u) := (concat (C z) ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (covariant-transport A w x f C is-covariant-C u)) (covariant-transport A w z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) C is-covariant-C u) h_1 (rev (C z) (covariant-transport A w z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) C is-covariant-C u) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (covariant-transport A w x f C is-covariant-C u)) (rev (C z) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (covariant-transport A w x f C is-covariant-C u)) (covariant-transport A w z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) C is-covariant-C u) (naturality-covariant-fiberwise-representable-transformation A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (yon A is-segal-A w C is-covariant-C u))))) in
+    let h_3 : ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) = (covariant-transport A w z (comp-is-segal A is-segal-A w y z (comp-is-segal A is-segal-A w x y f g) h) C is-covariant-C u) := (concat (C z) ((yon A is-segal-A x C is-covariant-C ((yon A is-segal-A w C is-covariant-C u) x f)) z (comp-is-segal A is-segal-A x y z g h)) (covariant-transport A w z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) C is-covariant-C u) (covariant-transport A w z (comp-is-segal A is-segal-A w y z (comp-is-segal A is-segal-A w x y f g) h) C is-covariant-C u) h_2 (ap (hom A w z) (C z) (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) (comp-is-segal A is-segal-A w y z (comp-is-segal A is-segal-A w x y f g) h) (\ hole → (covariant-transport A w z hole C is-covariant-C u)) (rev (hom A w z) (comp-is-segal A is-segal-A w y z (comp-is-segal A is-segal-A w x y f g) h) (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)) (associative-is-segal extext A is-segal-A w x y z f g h)))) in
+    h_3
+```
+
+```rzk
+#def triple-covariant-yoneda-naturality uses (funext)
+  ( A : U)
+  ( is-segal-A : is-segal A)
+  ( w x y z : A)
+  ( f : hom A w x)
+  ( g : hom A x y)
+  ( h : hom A y z)
+  ( C D : A → U)
+  ( is-covariant-C : is-covariant A C)
+  ( is-covariant-D : is-covariant A D)
+  ( ϕ : (t : A) → C t → D t)
+  ( η : (t : A) → hom A w t → C t)
+  : ( covariant-transport A y z h D is-covariant-D
+      ( covariant-transport A x y g D is-covariant-D
+        ( covariant-transport A w x f D is-covariant-D
+          ( ϕ w (evid A w C η)))))
+  = ( ϕ z
+      ( η z
+        ( comp-is-segal A is-segal-A w x z f
+          ( comp-is-segal A is-segal-A x y z g h))))
+  :=
+    let h_0 : (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) = (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η)))) := (rev (D z) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η)))) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (rev (D z) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η)))) (naturality-covariant-fiberwise-representable-transformation A is-segal-A x y z g h D is-covariant-D (yon A is-segal-A x D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))))) in
+    let h_1 : (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) = (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (covariant-transport A w x f C is-covariant-C (evid A w C η)))) := (concat (D z) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η)))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (covariant-transport A w x f C is-covariant-C (evid A w C η)))) h_0 (ap (D x) (D z) (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))) (ϕ x (covariant-transport A w x f C is-covariant-C (evid A w C η))) (\ hole → (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D hole)) (naturality-covariant-fiberwise-transformation A w x f C D is-covariant-C is-covariant-D ϕ (evid A w C η)))) in
+    let h_2 : (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) = (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x ((yon A is-segal-A w C is-covariant-C (evid A w C η)) x f))) := (concat (D z) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (covariant-transport A w x f C is-covariant-C (evid A w C η)))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x ((yon A is-segal-A w C is-covariant-C (evid A w C η)) x f))) h_1 (ap (C x) (D z) (covariant-transport A w x f C is-covariant-C (evid A w C η)) ((yon A is-segal-A w C is-covariant-C (evid A w C η)) x f) (\ hole → (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x hole))) (rev (C x) ((yon A is-segal-A w C is-covariant-C (evid A w C η)) x f) (covariant-transport A w x f C is-covariant-C (evid A w C η)) refl))) in
+    let h_3 : (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) = (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (η x f))) := (concat (D z) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x ((yon A is-segal-A w C is-covariant-C (evid A w C η)) x f))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (η x f))) h_2 (ap ((t : A) → hom A w t → C t) (D z) (yon A is-segal-A w C is-covariant-C (evid A w C η)) η (\ hole → (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (hole x f)))) (yon-evid A is-segal-A w C is-covariant-C η))) in
+    let h_4 : (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) = (ϕ z (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (η x f))) := (concat (D z) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) D is-covariant-D (ϕ x (η x f))) (ϕ z (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (η x f))) h_3 (naturality-covariant-fiberwise-transformation A x z (comp-is-segal A is-segal-A x y z g h) C D is-covariant-C is-covariant-D ϕ (η x f))) in
+    let h_5 : (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) = (ϕ z (η z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)))) := (concat (D z) (covariant-transport A y z h D is-covariant-D (covariant-transport A x y g D is-covariant-D (covariant-transport A w x f D is-covariant-D (ϕ w (evid A w C η))))) (ϕ z (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (η x f))) (ϕ z (η z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h)))) h_4 (ap (C z) (D z) (covariant-transport A x z (comp-is-segal A is-segal-A x y z g h) C is-covariant-C (η x f)) (η z (comp-is-segal A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h))) (\ hole → (ϕ z hole)) (naturality-covariant-fiberwise-representable-transformation A is-segal-A w x z f (comp-is-segal A is-segal-A x y z g h) C is-covariant-C η))) in
+    h_5
+```

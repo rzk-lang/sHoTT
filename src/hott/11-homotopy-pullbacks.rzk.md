@@ -697,7 +697,7 @@ product of all fibers.
     = projection-fiber-product abpcq)
   := second (second (second abpcq)) -- evaluates to q
 
-#def is-id-relative-fiber-relative-product
+#def is-id-relative-fiber-relative-product uses (A B β C γ)
   ( bce : relative-product)
   : relative-fiber-product (fiber-relative-product bce) = bce
   := refl
